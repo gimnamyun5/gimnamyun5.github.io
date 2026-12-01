@@ -456,6 +456,20 @@ img.profile-img {
   margin-top: 0;
 }
 
+/* The introduction is set larger than body text. Direct children only, so the
+   paragraph Pandoc puts around the icon links is left alone. 1.1rem is the most
+   that keeps the icons level with the foot of the photograph at 1280-1366px;
+   from 1440px the column is wide enough for 1.2rem. */
+.profile-text > p {
+  font-size: 1.1rem;
+}
+
+@media (min-width: 1440px) {
+  .profile-text > p {
+    font-size: 1.2rem;
+  }
+}
+
 /* The button row is laid out with flex rather than left inline inside a <p>.
    Inline-blocks taller than the body line-height give uneven spacing and can
    collide when they wrap onto a second line at narrow widths or high zoom. */
