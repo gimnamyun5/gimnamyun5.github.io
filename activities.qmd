@@ -87,12 +87,6 @@ toc: false
 
 :::
 
-## Other activities
-
-PLACEHOLDER: anything else worth showing — student statistics society, seminars
-or reading groups, data competitions, volunteering, tutoring, or departmental
-events. A line each is enough, and photographs are welcome.
-
 <!-- To add another entry, copy this block and change the three parts:
 
 ::: {.photo-entry}

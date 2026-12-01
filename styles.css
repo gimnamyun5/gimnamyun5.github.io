@@ -1205,6 +1205,210 @@ u {
   text-underline-offset: 0.18em;
 }
 
+/* ------------------------ About cards and diagrams ------------------------ */
+
+/* Three across on a desktop. The trait cards stack below 1000px. The interest
+   cards stack earlier, below 1280px, because their diagrams carry text that
+   would shrink past reading size in a narrow column. */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+  margin: 1.6rem 0 1.1rem 0;
+}
+
+.about-card {
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--steel);
+  border-radius: 4px;
+  padding: 1.3rem 1.3rem 1.4rem 1.3rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.about-card h3 {
+  font-size: 1.22rem;
+  line-height: 1.3;
+  margin: 0 0 0.7rem 0;
+}
+
+/* Quarto's hover anchor takes up room even while invisible, and wraps onto an
+   empty second line when a title only just fits the card. */
+.about-card h3 .anchorjs-link {
+  display: none;
+}
+
+.about-card h3 .bi {
+  color: var(--steel);
+  margin-right: 0.35rem;
+}
+
+.about-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Diagrams are inline SVG, so they take the site's colours and fonts. */
+.about-diagram {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin: 0.4rem auto 1.2rem auto;
+}
+
+.about-diagram text {
+  font-family: var(--font-body);
+  fill: var(--ink);
+}
+
+.about-diagram .d-text {
+  font-size: 13.5px;
+}
+
+.about-diagram .d-label {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--steel);
+}
+
+.about-diagram .d-box {
+  fill: #eef3f9;
+  stroke: var(--steel);
+  stroke-width: 1.2;
+}
+
+.about-diagram .d-dashed {
+  fill: none;
+  stroke-dasharray: 5 4;
+}
+
+.about-diagram .d-line,
+.about-diagram .d-arrow {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.about-diagram .d-fill {
+  fill: var(--steel);
+}
+
+/* The question the third diagram leads to: solid navy with white text. */
+.about-diagram .d-goal {
+  fill: var(--navy);
+}
+
+.about-diagram .d-on {
+  fill: #ffffff;
+}
+
+.about-diagram .d-gap {
+  fill: none;
+  stroke: var(--steel);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+}
+
+/* Filled cells sitting on top of the gaps; they only show before the reveal. */
+.about-diagram .d-lost {
+  opacity: 0;
+}
+
+/* One quiet movement per block. Text is never hidden: the blocks only slide, so
+   a stalled or throttled animation cannot leave the page blank. In the diagrams
+   the motion carries the point: the new kinds of data come forward, recorded
+   values drop out, and three sources of variation lead to one question. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .about-anim .about-reveal {
+    transform: translateY(14px);
+    transition: transform 0.6s ease;
+  }
+
+  .about-anim .about-reveal.is-visible {
+    transform: none;
+  }
+
+  .about-anim .about-diagram .d-next {
+    opacity: 0.25;
+    transition: opacity 0.9s ease 0.7s;
+  }
+
+  .about-anim .is-visible .about-diagram .d-next {
+    opacity: 1;
+  }
+
+  .about-anim .about-diagram .d-lost {
+    opacity: 1;
+    transition: opacity 0.9s ease 0.8s;
+  }
+
+  .about-anim .is-visible .about-diagram .d-lost {
+    opacity: 0;
+  }
+
+  .about-anim .about-diagram .d-draw {
+    stroke-linecap: butt;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.1s ease 0.7s;
+  }
+
+  .about-anim .is-visible .about-diagram .d-draw {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Side by side, the interest cards share rows for title, diagram and text,
+   so a title that wraps does not push its diagram out of line with the others. */
+@media (min-width: 1280px) {
+  .about-interests {
+    row-gap: 0;
+  }
+
+  .about-interests .about-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+}
+
+@media (max-width: 1279.98px) {
+  .about-grid.about-interests {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Stacked but still wide: diagram on the left, words on the right. */
+@media (min-width: 700px) and (max-width: 1279.98px) {
+  .about-interests .about-card {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 1.6rem;
+  }
+
+  .about-interests .about-card > * {
+    grid-column: 2;
+  }
+
+  .about-interests .about-card > .about-diagram {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+}
+
+@media (max-width: 999.98px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* The timeline and the CV sit side by side, the way the reference page has them.
    The timeline takes the space it needs and the CV column keeps a fixed share;
    below the breakpoint the CV drops underneath. The frame is kept short and the

@@ -14,30 +14,144 @@ next step in my academic journey.
 The three words that best describe the way I approach my goals, studies, and
 research are self-motivated, persistent, and resilient.
 
-### Self-Motivated
+::: {.about-grid}
 
-I believe that having a meaningful goal gives direction to what we do. At this
-point in my life, I have a clear goal that I am strongly committed to, and I am
-steadily working toward it. I enjoy [**setting goals for myself and taking the
-initiative**]{.underline} to move closer to them. Having something meaningful to
-pursue motivates me to keep learning, improving, and challenging myself.
+::: {.about-card .about-reveal}
+### <i class="bi bi-flag" aria-hidden="true"></i> Self-Motivated
 
-### Persistent
+I enjoy [**setting goals for myself and taking the initiative**]{.underline} to
+move closer to them. Having something meaningful to pursue motivates me to keep
+learning, improving, and challenging myself.
+:::
 
-To me, [**consistency does not mean making the same amount of progress every
-day.**]{.underline} Some days I move forward a lot, while on others, progress may
-be small. What matters is [**continuing to show up and move forward without
-giving up.**]{.underline} I believe that small efforts, repeated consistently,
-eventually lead to meaningful progress.
+::: {.about-card .about-reveal}
+### <i class="bi bi-calendar-check" aria-hidden="true"></i> Persistent
 
-### Resilient
+Consistency does not mean making the same amount of progress every day. What
+matters is [**continuing to show up and move forward without giving
+up.**]{.underline}
+:::
 
-There have been times when my routine, momentum, or research plans were
-disrupted. In those moments, I learned to [**reflect on what was not working and
-find my rhythm again.**]{.underline} I have also learned to see [**unexpected
-results and failed attempts as opportunities to rethink my
-approach.**]{.underline} I hope to become a researcher who can learn from
-setbacks, adapt, and continue moving forward.
+::: {.about-card .about-reveal}
+### <i class="bi bi-signpost-split" aria-hidden="true"></i> Resilient
+
+I have learned to see [**unexpected results and failed attempts as opportunities
+to rethink my approach.**]{.underline} I hope to become a researcher who can learn
+from setbacks, adapt, and continue moving forward.
+:::
+
+:::
+
+## Research Interests
+
+I want to develop statistical methods for [**reliable and reproducible prediction
+from heterogeneous and imperfect biomedical data.**]{.underline}
+
+::: {.about-grid .about-interests}
+
+::: {.about-card .about-reveal}
+### Heterogeneous Biomedical Data
+
+```{=html}
+<svg class="about-diagram" viewBox="0 0 320 172" role="img" aria-label="Extending beyond EHR to genomic data and medical imaging.">
+<rect class="d-box" x="1" y="64" width="120" height="66" rx="5"/>
+<path class="d-line" d="M18 84 H42 V110 H18 Z M18 93 H42 M18 101 H42 M26 84 V110"/>
+<text class="d-text" x="56" y="102">EHR</text>
+<text class="d-label" x="251" y="13" text-anchor="middle">Beyond EHR</text>
+<g class="d-next">
+<path class="d-arrow" d="M129 97 H152 M152 57 V137 M152 57 H174 M167 50 L174 57 L167 64 M152 137 H174 M167 130 L174 137 L167 144"/>
+<rect class="d-box d-dashed" x="183" y="24" width="136" height="66" rx="5"/>
+<rect class="d-box d-dashed" x="183" y="104" width="136" height="66" rx="5"/>
+<path class="d-line" d="M217 40 C217 50 199 50 199 57 S217 64 217 74 M199 40 C199 50 217 50 217 57 S199 64 199 74 M201 45 H215 M201 69 H215"/>
+<rect class="d-line" x="196" y="124" width="26" height="26" rx="3"/>
+<circle class="d-line" cx="209" cy="137" r="7"/>
+<text class="d-text" x="232" y="54">Genomic</text><text class="d-text" x="232" y="69">data</text>
+<text class="d-text" x="232" y="134">Medical</text><text class="d-text" x="232" y="149">imaging</text>
+</g>
+</svg>
+```
+
+I am interested in extending beyond electronic health records (EHR) to [**genomic
+data and medical imaging,**]{.underline} where high dimensionality, dependence
+structures, and measurement processes may require tailored methods.
+:::
+
+::: {.about-card .about-reveal}
+### Informative Missingness
+
+```{=html}
+<svg class="about-diagram" viewBox="0 0 320 172" role="img" aria-label="Patient condition and clinical decisions shape the observation process: which values are recorded and which are missing.">
+<text class="d-label" x="65" y="13" text-anchor="middle">Observation process</text>
+<rect class="d-box" x="1" y="24" width="128" height="46" rx="5"/>
+<text class="d-text" x="65" y="51" text-anchor="middle">Patient condition</text>
+<path class="d-arrow" d="M65 78 V108 M58 101 L65 108 L72 101"/>
+<rect class="d-box" x="1" y="118" width="128" height="46" rx="5"/>
+<text class="d-text" x="65" y="145" text-anchor="middle">Clinical decisions</text>
+<path class="d-arrow" d="M138 141 H166 M159 134 L166 141 L159 148"/>
+<text class="d-label" x="246" y="13" text-anchor="middle">Recorded or missing</text>
+<rect class="d-fill" x="176" y="24" width="24" height="24" rx="3"/>
+<rect class="d-fill" x="205" y="24" width="24" height="24" rx="3"/>
+<rect class="d-fill" x="234" y="24" width="24" height="24" rx="3"/>
+<rect class="d-gap" x="263" y="24" width="24" height="24" rx="3"/><rect class="d-fill d-lost" x="263" y="24" width="24" height="24" rx="3"/>
+<rect class="d-fill" x="292" y="24" width="24" height="24" rx="3"/>
+<rect class="d-fill" x="176" y="53" width="24" height="24" rx="3"/>
+<rect class="d-fill" x="205" y="53" width="24" height="24" rx="3"/>
+<rect class="d-fill" x="234" y="53" width="24" height="24" rx="3"/>
+<rect class="d-fill" x="263" y="53" width="24" height="24" rx="3"/>
+<rect class="d-gap" x="292" y="53" width="24" height="24" rx="3"/><rect class="d-fill d-lost" x="292" y="53" width="24" height="24" rx="3"/>
+<rect class="d-fill" x="176" y="82" width="24" height="24" rx="3"/>
+<rect class="d-fill" x="205" y="82" width="24" height="24" rx="3"/>
+<rect class="d-gap" x="234" y="82" width="24" height="24" rx="3"/><rect class="d-fill d-lost" x="234" y="82" width="24" height="24" rx="3"/>
+<rect class="d-fill" x="263" y="82" width="24" height="24" rx="3"/>
+<rect class="d-gap" x="292" y="82" width="24" height="24" rx="3"/><rect class="d-fill d-lost" x="292" y="82" width="24" height="24" rx="3"/>
+<rect class="d-fill" x="176" y="111" width="24" height="24" rx="3"/>
+<rect class="d-gap" x="205" y="111" width="24" height="24" rx="3"/><rect class="d-fill d-lost" x="205" y="111" width="24" height="24" rx="3"/>
+<rect class="d-fill" x="234" y="111" width="24" height="24" rx="3"/>
+<rect class="d-gap" x="263" y="111" width="24" height="24" rx="3"/><rect class="d-fill d-lost" x="263" y="111" width="24" height="24" rx="3"/>
+<rect class="d-gap" x="292" y="111" width="24" height="24" rx="3"/><rect class="d-fill d-lost" x="292" y="111" width="24" height="24" rx="3"/>
+<rect class="d-fill" x="176" y="140" width="24" height="24" rx="3"/>
+<rect class="d-fill" x="205" y="140" width="24" height="24" rx="3"/>
+<rect class="d-gap" x="234" y="140" width="24" height="24" rx="3"/><rect class="d-fill d-lost" x="234" y="140" width="24" height="24" rx="3"/>
+<rect class="d-gap" x="263" y="140" width="24" height="24" rx="3"/><rect class="d-fill d-lost" x="263" y="140" width="24" height="24" rx="3"/>
+<rect class="d-gap" x="292" y="140" width="24" height="24" rx="3"/><rect class="d-fill d-lost" x="292" y="140" width="24" height="24" rx="3"/>
+</svg>
+```
+
+Whether a test is ordered or a measurement is recorded may reflect patient
+condition and clinical decisions. I want to study approaches that [**account for
+the observation process**]{.underline} rather than treating missingness solely as
+preprocessing.
+:::
+
+::: {.about-card .about-reveal}
+### Reliable and Reproducible Methods
+
+```{=html}
+<svg class="about-diagram" viewBox="0 0 320 172" role="img" aria-label="Do performance and conclusions remain stable across stochastic variation, analytical choices and population shifts?">
+<rect class="d-box" x="1" y="8" width="142" height="44" rx="5"/>
+<rect class="d-box" x="1" y="64" width="142" height="44" rx="5"/>
+<rect class="d-box" x="1" y="120" width="142" height="44" rx="5"/>
+<text class="d-text" x="72" y="35" text-anchor="middle">Stochastic variation</text>
+<text class="d-text" x="72" y="91" text-anchor="middle">Analytical choices</text>
+<text class="d-text" x="72" y="147" text-anchor="middle">Population shifts</text>
+<path class="d-arrow d-draw" pathLength="1" d="M149 30 H168 V86 H190"/>
+<path class="d-arrow d-draw" pathLength="1" d="M149 142 H168 V86 H190"/>
+<path class="d-arrow d-draw" pathLength="1" d="M149 86 H190"/>
+<path class="d-arrow" d="M184 79 L191 86 L184 93"/>
+<rect class="d-goal" x="198" y="46" width="121" height="80" rx="5"/>
+<text class="d-text d-on" x="258" y="72" text-anchor="middle">Stable</text>
+<text class="d-text d-on" x="258" y="91" text-anchor="middle">performance &amp;</text>
+<text class="d-text d-on" x="258" y="110" text-anchor="middle">conclusions?</text>
+</svg>
+```
+
+Building on my current research examining the reproducibility of transfer learning
+effects, I hope to develop methods that [**identify sources of instability and
+improve reliability**]{.underline} across stochastic variation, analytical choices,
+and population shifts.
+:::
+
+:::
 
 ## Education & experience
 
@@ -69,19 +183,30 @@ setbacks, adapt, and continue moving forward.
 
 :::
 
-## Contact
-
-I am glad to hear from researchers, prospective collaborators, and faculty in
-Statistics and Biostatistics PhD programs.
-
-**Email** — namyoon2000@jbnu.ac.kr
-
-**GitHub** — <https://github.com/gimnamyun5>
-
-**LinkedIn** — <https://www.linkedin.com/in/namyoon-kim-3b7b32416/>
-
-<!-- Addresses are obfuscated at render time - see `email-obfuscation` in
-     _quarto.yml. -->
-
-**Affiliation** — Department of Statistics, Jeonbuk National University, Jeonju,
-South Korea
+```{=html}
+<script>
+/* Blocks slide into place, and their diagrams animate, once as they scroll into
+   view. A card with a diagram waits until most of the diagram is on screen, so
+   the motion is not over before anyone can see it. The starting state exists
+   only after this script adds .about-anim, so without JavaScript, or with
+   reduced motion on, the page is simply still. */
+(function () {
+  if (!("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var items = document.querySelectorAll(".about-reveal");
+  document.documentElement.classList.add("about-anim");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var needed = e.target.matches(".about-diagram") ? 0.6 : 0.15;
+      if (e.intersectionRatio >= needed) {
+        e.target.closest(".about-reveal").classList.add("is-visible");
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: [0.15, 0.6] });
+  items.forEach(function (el) {
+    io.observe(el.querySelector(".about-diagram") || el);
+  });
+})();
+</script>
+```
