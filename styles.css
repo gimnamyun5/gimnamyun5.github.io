@@ -374,7 +374,9 @@ main#quarto-document-content {
   color: var(--card-accent);
 }
 
-/* Items are prefixed with an arrow instead of a bullet. */
+/* Every entry has a title on the first line and where/when beneath it in grey,
+   so the eye can run down the titles alone. No arrows: the two-line shape
+   already separates one entry from the next. */
 .info-card ul {
   list-style: none;
   padding-left: 0;
@@ -382,31 +384,93 @@ main#quarto-document-content {
 }
 
 .info-card li {
-  position: relative;
-  padding-left: 1.2rem;
-  margin-bottom: 0.6rem;
-  font-size: 0.9rem;
-  line-height: 1.45;
+  margin-bottom: 0.85rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
 }
 
 .info-card li:last-child {
   margin-bottom: 0;
 }
 
-.info-card li::before {
-  content: "→";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--card-accent);
+.ic-title {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
 }
 
-/* The award names are the one thing on the home page meant to be read first, so
-   they take the darker navy rather than the card accent - steel at 5.3:1 was too
-   light to carry bold text. */
-.awards-card li strong {
+.ic-meta {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* Awards: the year in its own narrow column, so the list also reads as a
+   timeline. The names take the darker navy - steel at 5.3:1 was too light to
+   carry bold text. */
+.awards-card li {
+  display: grid;
+  grid-template-columns: 3.9rem 1fr;
+  column-gap: 0.5rem;
+}
+
+.awards-card .ic-year {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  padding-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--steel);
+  white-space: nowrap;
+}
+
+.awards-card .ic-title,
+.awards-card .ic-meta {
+  grid-column: 2;
+}
+
+.awards-card .ic-title {
   color: var(--navy);
-  font-weight: 700;
+}
+
+/* Research interests are short phrases, so they sit as tags rather than as a
+   list running down an otherwise empty card. */
+.interests-card ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.interests-card li {
+  margin: 0;
+  padding: 0.32rem 0.75rem;
+  border: 1px solid #cfdcec;
+  border-radius: 999px;
+  background-color: #eef3f9;
+  color: var(--navy);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+/* Teaching is split by role, each under a small heading, instead of repeating
+   the role in front of every course. */
+.ic-group {
+  display: block;
+  margin: 0 0 0.55rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--steel);
+}
+
+.teaching-card ul + p .ic-group {
+  margin-top: 1.15rem;
+}
+
+.teaching-card p {
+  margin: 0;
 }
 
 /* ------------------------- Home page profile block ------------------------ */

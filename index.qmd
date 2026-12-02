@@ -61,18 +61,25 @@ March 2021 – August 2027 (expected) \
 
 ::: {.card-grid}
 
+<!-- Each entry is a title on the first line and where/when on the second.
+     Awards also carry the year in a column of its own on the left. -->
+
 ::: {.info-card .awards-card}
 ::: {.card-label}
 Awards & scholarships
 :::
-- **Honorable Mention Award** — Korean Data and Information Science Society, 2026
-- **Top Excellence Award** — 2nd Basic Science Festival, Jeonbuk National University, 2026
-- **Best Poster Award** — IC-KDA + ASAD 2025
-- **President's Award for Academic Excellence** — Jeonbuk National University, 2025
-- **Full Merit-Based Scholarship** — Fall 2024 – Spring 2026
+- [2026]{.ic-year} [Honorable Mention Award]{.ic-title}
+  [Korean Data and Information Science Society]{.ic-meta}
+- [2026]{.ic-year} [Top Excellence Award]{.ic-title}
+  [2nd Basic Science Festival, Jeonbuk National University]{.ic-meta}
+- [2025]{.ic-year} [Best Poster Award]{.ic-title} [IC-KDA + ASAD 2025]{.ic-meta}
+- [2025]{.ic-year} [President's Award for Academic Excellence]{.ic-title}
+  [Jeonbuk National University]{.ic-meta}
+- [2024–26]{.ic-year} [Full Merit-Based Scholarship]{.ic-title}
+  [Jeonbuk National University, Fall 2024 – Spring 2026]{.ic-meta}
 :::
 
-::: {.info-card}
+::: {.info-card .interests-card}
 ::: {.card-label}
 Research interests
 :::
@@ -83,16 +90,21 @@ Research interests
 - Time series and causal discovery
 :::
 
-::: {.info-card}
+::: {.info-card .teaching-card}
 ::: {.card-label}
 Teaching
 :::
-- Assistant instructor · Introduction to Data Analysis with AI and Python,
-  Oct 2026
-- Assistant instructor · AI-Based Data Science, Jun 2026
-- TA · Introduction to Big Data, Fall 2025
-- TA · Understanding and Application of Big Data, Spring 2025
-- TA · Statistical Thinking and Society, Fall 2024
+[Assistant instructor]{.ic-group}
+
+- [Introduction to Data Analysis with AI and Python]{.ic-title}
+  [Oct 2026]{.ic-meta}
+- [AI-Based Data Science]{.ic-title} [Jun 2026]{.ic-meta}
+
+[Teaching assistant]{.ic-group}
+
+- [Introduction to Big Data]{.ic-title} [Fall 2025]{.ic-meta}
+- [Understanding and Application of Big Data]{.ic-title} [Spring 2025]{.ic-meta}
+- [Statistical Thinking and Society]{.ic-title} [Fall 2024]{.ic-meta}
 :::
 
 :::
