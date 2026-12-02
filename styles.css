@@ -349,6 +349,9 @@ main#quarto-document-content {
   border-radius: 4px;
   padding: 1.2rem 1.2rem 1.3rem 1.2rem;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  /* A column, so a list can be told to take up the rest of the card. */
+  display: flex;
+  flex-direction: column;
 }
 
 /* One small label, used in three places: above a card on the home page, above a
@@ -436,22 +439,30 @@ main#quarto-document-content {
   color: var(--navy);
 }
 
-/* Research interests are short phrases, so they sit as tags rather than as a
-   list running down an otherwise empty card. */
+/* Research interests are short phrases, so on their own they would fill only the
+   top of a card that the awards and teaching lists stretch to full height. They
+   are set as one tile per line instead, a little larger than the other cards'
+   titles, and the list takes the rest of the card and spaces the tiles down it,
+   so all three cards carry text from top to bottom. Stacked on a phone the card
+   is only as tall as its content, and the tiles simply sit 0.6rem apart. */
 .interests-card ul {
+  flex: 1 1 auto;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem;
 }
 
 .interests-card li {
   margin: 0;
-  padding: 0.32rem 0.75rem;
+  padding: 0.7rem 0.95rem;
   border: 1px solid #cfdcec;
-  border-radius: 999px;
+  border-left: 3px solid var(--steel);
+  border-radius: 4px;
   background-color: #eef3f9;
   color: var(--navy);
-  font-size: 0.88rem;
+  font-size: 0.98rem;
+  font-weight: 600;
   line-height: 1.35;
 }
 

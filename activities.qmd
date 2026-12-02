@@ -74,15 +74,17 @@ toc: false
 
 ::: {.photo-entry}
 
-::: {.photo-media}
+::: {.photo-media .photo-quad}
 ![](images/activity-unlv-2025.jpg){fig-alt="Group photograph of the summer research programme participants at the Don and Carolyn Ahern Student Commons, UNLV"}
+![](images/activity-unlv-2025-campus.jpg){fig-alt="Tree-lined walkway on the UNLV campus with a red UNLV banner"}
+![](images/activity-unlv-2025-stanford.jpg){fig-alt="Main Quad and Memorial Church at Stanford University"}
+![](images/activity-unlv-2025-canyon.jpg){fig-alt="Sandstone walls of Antelope Canyon, Arizona, opening to a blue sky"}
 :::
 
 ::: {.photo-body}
 ### 2025. 06. – 07. {.photo-title}
 
 - Summer research program, **University of Nevada, Las Vegas**
-- Supervised by Dr. Mingon Kang
 :::
 
 :::
