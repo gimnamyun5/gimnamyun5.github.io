@@ -1712,14 +1712,40 @@ footer.footer,
   color: var(--ink-muted);
 }
 
-.nav-footer .footer-contact a {
+.nav-footer .footer-contact a:not(.icon-link) {
   color: var(--ink);
   text-decoration: none;
 }
 
-.nav-footer .footer-contact a:hover {
+.nav-footer .footer-contact a:not(.icon-link):hover {
   color: var(--navy);
   text-decoration: underline;
+}
+
+/* The same three tiles as on the home page, a size smaller, under the contact
+   lines. Every page sits at the site root, so the relative image path holds. */
+.footer-icons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+/* Quarto greys out everything in the footer, marks included, so the white
+   marks are set again here. */
+.nav-footer .footer-icons a.icon-link {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  color: var(--mark, var(--ink));
+}
+
+.nav-footer .footer-icons a.icon-link i {
+  font-size: 1.12rem;
+  color: inherit;
+}
+
+.footer-icons a.icon-link img {
+  width: 20px;
 }
 
 @media (max-width: 767.98px) {
