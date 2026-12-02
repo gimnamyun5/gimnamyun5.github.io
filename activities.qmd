@@ -57,15 +57,12 @@ toc: false
 ### 2026. 11. {.photo-title}
 
 - Two poster presentations, **Korean Data and Information Science Society @ Busan**
-- *Assessing the Reliability of Clinical AI: Reproducibility of Transfer Learning
-  across Three Medical Modalities* — **Honorable Mention Award**
-- *Explainable AI under Correlated Features: Do Models Agree on Why? An
-  Application to Airflow Limitation Detection from Quantitative Chest CT*
+- **Honorable Mention Award**
 :::
 
 ::: {.photo-action}
-[Reproducibility (PDF)](files/poster-reproducibility-2026.pdf){.photo-btn target="_blank"}
-[Explainable AI (PDF)](files/poster-airway-ct-2026.pdf){.photo-btn target="_blank"}
+[Poster PDF](files/poster-reproducibility-2026.pdf){.photo-btn target="_blank" aria-label="Poster PDF: Assessing the Reliability of Clinical AI"}
+[Poster PDF](files/poster-airway-ct-2026.pdf){.photo-btn target="_blank" aria-label="Poster PDF: Explainable AI under Correlated Features"}
 :::
 
 :::
