@@ -673,6 +673,10 @@ a.icon-link:focus {
    The detail lives on the individual project pages, so the text here is only a
    date and a line naming the event. */
 .photo-entry {
+  /* Height of a picture in an entry. Larger once the content column is wide
+     enough to keep a caption beside the larger pictures (about 1020px at
+     1280px); below that the caption already drops beneath them. */
+  --photo-h: 380px;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -680,6 +684,12 @@ a.icon-link:focus {
   margin: 2rem 0;
   padding-bottom: 2rem;
   border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 1280px) {
+  .photo-entry {
+    --photo-h: 480px;
+  }
 }
 
 .photo-entry:last-of-type {
@@ -698,7 +708,7 @@ a.icon-link:focus {
   display: block;
   width: auto;
   height: auto;
-  max-height: 380px;
+  max-height: var(--photo-h);
   max-width: 100%;
   border: 1px solid var(--rule);
   border-radius: 2px;
@@ -724,28 +734,27 @@ a.icon-link:focus {
 }
 
 /* Four pictures in one entry - two photographs and two posters - laid out two to a
-   row rather than four across: they keep the 380px height every other entry uses,
-   so a single row would need about 1130px against a content column of roughly
-   1020px and the caption would be squeezed out. The cap on the paragraph forces
-   the break instead: it has to clear the widest pair (285 + 8 + 285 = 578px) and
-   stop short of a third picture. */
+   row rather than four across, at the same height as every other entry: a single
+   row would leave no room for the caption. The cap on the paragraph forces the
+   break: it clears two pictures (2 x 0.75h + 8px) and stops short of a third,
+   and leaves the caption its 220px beside the grid at 1280px. */
 .photo-media.photo-quad p {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 0.5rem;
   margin: 0;
-  max-width: 600px;
+  max-width: calc(var(--photo-h) * 1.55);
 }
 
-/* All four sit in the same box, 285 x 380, so the grid squares off: left-hand
-   edges line up down the column and the two rows are the same width. The
+/* All four sit in the same 3:4 box, so the grid squares off: left-hand edges
+   line up down the column and the two rows are the same width. The
    photographs are 3:4 and fill it exactly; the posters are slightly narrower than
    that, so object-fit contain scales them to the full height and leaves a few
    pixels of white either side rather than cropping anything off a poster. */
 .photo-media.photo-quad img {
-  width: 285px;
-  height: 380px;
+  width: calc(var(--photo-h) * 0.75);
+  height: var(--photo-h);
   max-height: none;
   object-fit: contain;
   background-color: #fff;
@@ -759,6 +768,50 @@ a.icon-link:focus {
   .photo-media.photo-quad img {
     width: 210px;
     height: 280px;
+  }
+}
+
+/* A row of photographs across the full width, caption beneath: the pictures are
+   all 3:4 photographs with nothing to read in them, so they share the width
+   evenly rather than taking the side-by-side layout of the poster entries. Two
+   to a row on a phone. */
+.photo-media.photo-row {
+  flex: 1 1 100%;
+}
+
+.photo-media.photo-row p {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.photo-media.photo-row img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* Four across in the content column would leave each photograph smaller than the
+   pictures in the conference entries, so on a wide screen the row reaches out
+   past the column, centred on it, until the photographs are the same height as
+   those (4 x 0.75h plus three gaps) or the window runs out, 2rem short of
+   either edge. */
+@media (min-width: 992px) {
+  .photo-media.photo-row {
+    flex: 0 0 auto;
+    width: min(calc(100vw - 4rem), calc(var(--photo-h) * 3 + 1.5rem));
+    max-width: none;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .photo-media.photo-row p {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
