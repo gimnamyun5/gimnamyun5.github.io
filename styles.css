@@ -796,16 +796,16 @@ a.icon-link:focus {
 
 /* Four across in the content column would leave each photograph smaller than the
    pictures in the conference entries, so on a wide screen the row reaches out
-   past the column, centred on it, until the photographs are the same height as
-   those (4 x 0.75h plus three gaps) or the window runs out, 2rem short of
-   either edge. */
+   past the column - to the right only, so its left edge stays in line with the
+   pictures of every other entry - until the photographs are the same height as
+   those (4 x 0.75h plus three gaps) or the window runs out 2rem short of its
+   right edge. The column is centred, so the room from its left edge to the
+   window's right is half the window plus half the column (50vw + 50%). */
 @media (min-width: 992px) {
   .photo-media.photo-row {
     flex: 0 0 auto;
-    width: min(calc(100vw - 4rem), calc(var(--photo-h) * 3 + 1.5rem));
+    width: min(calc(50vw + 50% - 2rem), calc(var(--photo-h) * 3 + 1.5rem));
     max-width: none;
-    margin-left: 50%;
-    transform: translateX(-50%);
   }
 }
 
