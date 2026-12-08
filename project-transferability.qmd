@@ -18,14 +18,8 @@ configuration causes on its own?
 Privacy rules keep clinical data siloed by institution and country, so transfer
 learning is often the only route to a model that travels. Most reported work gives
 the average gain from a single training run, which cannot say whether the benefit
-is real. This project tests three clinical tasks, each isolating one factor, with
-every arm scored on the same held-out target test set.
-
-| Task | Factor tested |
-| --- | --- |
-| Breast cancer diagnosis (3D → 2D) | the **kind** of source pretraining: generic or domain-specific |
-| Continuous glucose monitoring | the **amount** of target adaptation: direct transfer or fine-tuning |
-| COVID-19 clinical deterioration | the **presence** of a large source-domain stage |
+is real. This project tests three clinical tasks, each isolating one factor of
+the transfer pipeline.
 
 ## Data
 
@@ -35,6 +29,30 @@ every arm scored on the same held-out target test set.
   leave-one-domain-out from a pooled 19-cohort source.
 - **COVID-19 deterioration** — a UK reference cohort (114,987 patients) and five
   target countries (122 to 2,095 patients); 25 data splits each.
+
+## Methods
+
+| Task | Factor tested |
+| --- | --- |
+| Breast cancer diagnosis (3D → 2D) | the **kind** of source pretraining: generic or domain-specific |
+| Continuous glucose monitoring | the **amount** of target adaptation: direct transfer or fine-tuning |
+| COVID-19 clinical deterioration | the **presence** of a large source-domain stage |
+
+- **Same pipeline, same test set.** Every task runs through the same four stages,
+  and every arm is scored on the same held-out target test set, so each
+  difference names the two arms it compares.
+- **Breast imaging** — ImageNet-only, tomosynthesis-pretrained and no-ImageNet
+  initializations, with the positive rate in training lowered from 50% to 10% at
+  a fixed training budget; five seeds per arm.
+- **Glucose monitoring** — nine architectures; pooled-source transfer used as-is
+  or fine-tuned on the target, against training on the target alone and against
+  single-source transfer.
+- **COVID-19 deterioration** — in-context learning with a tabular foundation
+  model, with and without target fine-tuning or a source stage on the UK cohort,
+  against a tuned XGBoost.
+- **Configuration sensitivity** — comparisons repeated over model seeds and, for
+  COVID-19, over 25 data splits and 25 seeds, so a gain can be set against the
+  spread the configuration produces on its own.
 
 ## Results
 
