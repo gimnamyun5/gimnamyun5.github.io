@@ -1264,6 +1264,39 @@ a.research-btn:active {
   margin: -0.2rem 0 1.5rem 0;
 }
 
+/* The one-sentence question at the head of a project page, set apart so a
+   reader can take in what the project is about before the detail. Same tile as
+   the home page's research interests. */
+.project-summary {
+  margin: 0 0 1.6rem 0;
+  padding: 0.95rem 1.2rem;
+  background-color: #eef3f9;
+  border: 1px solid #cfdcec;
+  border-left: 3px solid var(--steel);
+  border-radius: 4px;
+  color: var(--ink);
+}
+
+.project-summary p {
+  margin: 0;
+}
+
+/* Project pages are mostly short bullet lists now; a little air between items
+   keeps each one reading as a separate point. */
+body.project-page main li {
+  margin-bottom: 0.45rem;
+}
+
+/* On the narrowest phones a results table can still be wider than the screen;
+   let it scroll sideways inside its own box rather than push the whole page. */
+@media (max-width: 575.98px) {
+  body.project-page main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
 /* Figures on a project page are lifted straight out of the poster or the
    manuscript, so they arrive on their own white ground: the frame and the inset
    keep that ground from bleeding into the page tint, and the caption is set like

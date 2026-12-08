@@ -7,103 +7,52 @@ body-classes: project-page
 Manuscript in preparation · Feb 2026 – present · S-LAB, Jeonbuk National University
 :::
 
-A medical AI model that scores well at one hospital is expected to carry, with
-some adaptation, to the next. Privacy rules keep clinical data siloed by
-institution and country, so transfer learning is often the only route — but a
-single score from a single training run says little about whether the benefit is
-real. Most reported work gives the average gain and not how far it moves between
-runs.
+::: {.project-summary}
+**Question** — Which stage of the source-to-target pipeline actually produces a
+transfer-learning gain, and is that gain larger than the variation the training
+configuration causes on its own?
+:::
 
-This project asks a narrower question: **which stage of the source-to-target
-pipeline actually produces the gain**, and whether that gain is larger than the
-variation the training configuration induces on its own.
+## Introduction
 
-## Design
-
-Three clinical tasks, each isolating one factor while the target evaluation is
-held fixed:
+Privacy rules keep clinical data siloed by institution and country, so transfer
+learning is often the only route to a model that travels. Most reported work gives
+the average gain from a single training run, which cannot say whether the benefit
+is real. This project tests three clinical tasks, each isolating one factor, with
+every arm scored on the same held-out target test set.
 
 | Task | Factor tested |
 | --- | --- |
-| Breast cancer diagnosis (3D → 2D) | the **kind** of source pretraining, generic against domain-specific |
-| Continuous glucose monitoring | the **amount** of target adaptation, direct transfer against fine-tuning |
-| COVID-19 clinical deterioration | the **presence** of a large source-domain stage at all |
-
-Every task runs through the same four stages, and every arm is scored on the same
-held-out target test set, so each Δ names the two arms it subtracts.
-
-![One row per task. Reading across a row gives that task's full design: the cohorts it draws on, the backbone, the transfer scenarios being compared, and the configuration perturbations the whole comparison is repeated under.](images/fig-transfer-framework.jpg){fig-alt="Four-column schematic with one row per task — breast imaging, glucose time series and COVID-19 tabular data — showing domains, backbones, transfer scenarios, and reproducibility and metrics"}
+| Breast cancer diagnosis (3D → 2D) | the **kind** of source pretraining: generic or domain-specific |
+| Continuous glucose monitoring | the **amount** of target adaptation: direct transfer or fine-tuning |
+| COVID-19 clinical deterioration | the **presence** of a large source-domain stage |
 
 ## Data
 
-- **Breast imaging** — ImageNet-22K and two tomosynthesis cohorts as sources, six
-  2D mammography target datasets varying by region, acquisition and image
-  dimension.
+- **Breast imaging** — ImageNet-22K and two tomosynthesis cohorts as sources; six
+  2D mammography target datasets.
 - **Glucose monitoring** — 20 public cohorts (N = 3,187) from eight countries,
-  three sensor manufacturers and five glycemic groups, evaluated
-  leave-one-domain-out against a pooled 19-cohort source.
-- **COVID-19 deterioration** — a UK reference cohort of 114,987 patients and five
-  target countries of 122 to 2,095 patients, with event rates from 10.9% to
-  45.1%; 25 data splits each.
+  leave-one-domain-out from a pooled 19-cohort source.
+- **COVID-19 deterioration** — a UK reference cohort (114,987 patients) and five
+  target countries (122 to 2,095 patients); 25 data splits each.
 
-## Findings
+## Results
 
-**The gain almost always points the same way, but its size does not — and in two
-of the three tasks the stage everyone assumes is doing the work is not the stage
-doing the work.**
+- **Breast imaging — domain-specific pretraining helps most when data are hard.**
+  3D tomosynthesis pretraining added +0.033 to +0.203 AUROC over ImageNet alone,
+  and its margin roughly doubled (+0.030 → +0.063) as the positive rate fell from
+  50% to 10%. It was also the most stable across seeds (SD 0.0052 vs 0.0241).
+- **Glucose monitoring — the gain is in the pooling, not the fine-tuning.**
+  Pooled-source transfer cut RMSE by 28.4%, and the pre-trained model used as-is
+  already reached 2.71 of the 2.73 mg/dL reduction. Most of it was weaker
+  architectures catching up (41–63% gains, against 1–4% for the strongest).
+- **COVID-19 — a tabular foundation model wins; the adaptation strategy barely
+  matters.** It beat XGBoost in every country (+0.017 to +0.072 AUROC); extra
+  fine-tuning or a source-domain stage changed almost nothing.
+- **The configuration moves the score more than the method does.** In the two
+  smallest cohorts the split-to-split SD reached 0.097 — larger than every
+  between-method difference above.
 
-### Breast imaging — the kind of pretraining matters most when the data are hard
-
-Pretraining on 3D tomosynthesis before fine-tuning on 2D mammography added +0.033
-to +0.203 AUROC over ImageNet alone across the five target datasets, and +0.191
-to +0.263 over an equivalent model with no ImageNet stage at any point. The
-interesting part is where that margin comes from.
-
-![Test AUROC on EMBED as the positive rate in training falls from 50% to 10%, with the training budget held fixed at 5,444 images. The ImageNet-only model (blue) loses 0.074 AUROC across that range and the tomosynthesis-pretrained model (red) only 0.041, so the margin from domain-specific pretraining roughly doubles — from +0.030 to +0.063 — exactly where the problem gets harder.](images/fig-transfer-imaging.jpg){fig-alt="Line chart of test AUROC against positive training rate for three initializations; the tomosynthesis-pretrained model stays highest and declines least as imbalance increases"}
-
-Domain-specific pretraining was also the most reproducible: across five seeds its
-AUROC standard deviation was 0.0052, against 0.0241 for ImageNet-only and 0.0479
-for the no-ImageNet model.
-
-### Glucose monitoring — the gain is in the pooling, not in the transfer
-
-Averaged over nine architectures, transferring from a pooled source cut test RMSE
-by 28.4% against training on the target cohort alone. Almost all of it was
-already there before any target update: the pre-trained model used as-is reached
-2.71 of the 2.73 mg/dL reduction, and ten further epochs of target fine-tuning
-moved the result by at most 0.04 mg/dL.
-
-![Each point is one target cohort × architecture, transfer against training on the target alone — below the diagonal means transfer won. Pooling 19 source cohorts (left) wins 165 of 180 times; a single source cohort (right) wins only 72 of 180. The same method, the same fine-tuning, the same targets — only the breadth of the source changes.](images/fig-transfer-glucose.jpg){fig-alt="Two scatter plots of transfer RMSE against target-only RMSE on logarithmic axes with a diagonal reference line, for 20-cohort leave-one-domain-out transfer and for single-source transfer"}
-
-Pooling also flattened the choice of architecture. Training on the target alone,
-RMSE ranged from 4.27 to 12.88 mg/dL across the nine models; after pooled
-pretraining, from 4.23 to 5.01. The weaker five architectures gained 41% to 63%,
-the four strongest 1% to 4% — so most of what looks like a transfer-learning
-result is the weaker models catching up.
-
-### COVID-19 deterioration — a tabular foundation model beats a tuned baseline, and the adaptation strategy barely registers
-
-![The five target countries differ in size and event rate (panel a). Each cell in panel c gives how many of the 25 splits that strategy won and the median within-split AUROC difference. The foundation model beat XGBoost in at least 17 of 25 splits in every country; the three adaptation strategies separate from each other by medians of 0.000 to +0.013.](images/fig-transfer-covid.jpg){fig-alt="Three-panel figure: study design with five target countries, AUROC by country for four strategies, and a paired win-count heatmap across 25 data splits"}
-
-In-context learning with the tabular foundation model raised mean AUROC over
-XGBoost in every country — by 0.017 to 0.019 in the Netherlands at the low end
-and 0.060 to 0.072 in Canada at the high end. Adding target fine-tuning on top,
-or an extra source-domain stage on the UK reference cohort before it, changed
-almost nothing.
-
-### The configuration moves the score more than the method does
-
-![For every country and strategy, the spread of AUROC over 25 data splits with the seed fixed (pale, wide bars) exceeds the spread over 25 model seeds with the split fixed (solid, narrow bars) — 0.023 to 0.097 against 0.003 to 0.020 for the foundation-model arms. Which patients land in the test set moves the score more than which seed the model starts from.](images/fig-transfer-config.jpg){fig-alt="Bar chart comparing the standard deviation of AUROC across data splits versus across model seeds, for five countries and four modelling strategies"}
-
-This is the result that frames all the others. In the two smallest cohorts —
-Bolivia and Canada, whose test sets hold 11 and 14 events — the split-to-split
-standard deviation reaches 0.097, larger than every between-method difference
-reported above. A single reported AUROC from a single split cannot distinguish a
-method that works from a split that was kind.
-
-The pattern that matters for practice: the stage that helps is not the same stage
-in every domain, the later and more expensive stages of adaptation bought almost
-nothing in two of three tasks, and any gain smaller than the configuration's own
-spread should not be read as a gain at all.
+![Spread of AUROC over 25 data splits (pale) against 25 model seeds (solid), by country and strategy. Which patients land in the test set moves the score more than the seed does.](images/fig-transfer-config.jpg){fig-alt="Bar chart comparing the standard deviation of AUROC across data splits versus across model seeds, for five countries and four modelling strategies"}
 
 [← All research](research.qmd){.back-link}

@@ -7,45 +7,57 @@ body-classes: project-page
 Under review · Aug 2026 – present · S-LAB, Jeonbuk National University
 :::
 
-When two diagnostic tests are compared across published studies, the quantity of
-interest is the difference in areas under their summary ROC curves. The data
-available for it are usually nothing richer than aggregated 2×2 tables. Many of
-those studies are paired — the same participants took both tests — but the methods
-in common use treat the two tests as independent, and that assumption costs more
-than it looks.
+::: {.project-summary}
+**Question** — When two diagnostic tests are compared across published studies,
+many of those studies are paired, yet common methods treat the tests as
+independent. Can a bootstrap carry that dependence through?
+:::
 
-## The problem
+## Abstract
 
-Ignoring the dependence between paired tests misrepresents the variability of the
-estimated difference. Under the positive dependence typical of two tests applied
-to the same participants, it produces confidence intervals that are wider than
-they should be and loses power. Under negative dependence it does the opposite:
-it understates the variability and inflates the type I error rate.
+Comparing diagnostic tests across studies requires inference on the difference in
+areas under the summary receiver operating characteristic (ROC) curves (ΔAUC),
+which is difficult when only aggregated 2×2 data are available. Many such
+meta-analyses include paired studies, in which participants undergo both tests,
+yet existing approaches treat the tests as independent. Ignoring the typically
+positive dependence overstates the variability of ΔAUC, widening confidence
+intervals and reducing power. We propose a correlation-aware bootstrap that embeds
+both tests in a four-variate random-effects model, setting unreported within-study
+correlations to a default derived from Fréchet bounds and Fisher's
+z-transformation. It accommodates fully paired, partially paired, and unpaired
+studies without individual participant data. Simulations show that it gives type I
+error rates and interval lengths close to those under the true within-study
+correlations, and detects differences more often than the independence-based
+bootstrap when tests are dependent, especially with between-study dependence;
+without dependence, both perform similarly. Applications to three published
+diagnostic meta-analyses illustrate the procedure.
 
-![The design the method is built for: one set of participants, both tests. Sensitivity is read off the diseased participants and specificity off the non-diseased ones, for each test in turn — so the two tests' results are not independent, which is exactly what an independence-based interval ignores.](images/fig-dauc-paired.jpg){fig-alt="Diagram of a paired diagnostic study: one group of diseased and non-diseased participants, each undergoing both tests"}
+## Introduction
+
+Comparing two diagnostic tests across published studies comes down to ΔAUC,
+usually estimated from aggregated 2×2 tables alone. Many of those studies are
+paired, but methods in common use treat the two tests as independent:
+
+- under **positive** dependence, that gives intervals that are too wide and loses
+  power;
+- under **negative** dependence, it understates the variability and inflates the
+  type I error rate.
 
 ## Methods
 
-The paper proposes a correlation-aware bootstrap. Both tests are embedded in a
-four-variate random-effects model, and the within-study correlations — which
-published studies almost never report — are set to a default value derived from
-Fréchet bounds and Fisher's z-transformation. The procedure accommodates fully
-paired, partially paired and unpaired studies, and needs no individual
-participant data.
+- A correlation-aware bootstrap, with both tests in a four-variate random-effects
+  model.
+- Unreported within-study correlations set to a default from Fréchet bounds and
+  Fisher's z-transformation.
+- Monte Carlo simulations in R against the independence-based bootstrap: type I
+  error, power, interval length and coverage.
 
-Monte Carlo simulations in R compare it against the independence-based bootstrap
-across a range of within- and between-study correlations, recording type I error,
-power, interval length and coverage.
+## Results
 
-## Findings
-
-The proposed procedure gives type I error rates and interval lengths close to
-those obtained with the true within-study correlations, and detects differences
-between tests more often than the independence-based bootstrap when the tests are
-dependent — particularly when the dependence also arises between studies. Where
-no such dependence exists, the two procedures behave alike.
-
-Three published diagnostic meta-analyses are reanalysed to illustrate the
-procedure.
+- Type I error and interval length close to those under the **true**
+  within-study correlations.
+- **Higher power** than the independence-based bootstrap when the tests are
+  dependent; the two behave alike when they are not.
+- Illustrated on three published diagnostic meta-analyses.
 
 [← All research](research.qmd){.back-link}

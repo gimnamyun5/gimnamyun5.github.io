@@ -7,45 +7,38 @@ body-classes: project-page
 Poster · **Best Poster Award** · IC-KDA + ASAD 2025 · May 2025, Seoul
 :::
 
-A systematic review and meta-analysis of randomized controlled trials asking
-whether digital cognitive training — programs delivered remotely through
-software, mobile applications or games — improves cognitive and depressive
-outcomes in patients with dementia. The protocol was preregistered with PROSPERO
-(CRD42025631806). The review was an independent two-person collaboration with
-Jiyoun Sung (College of Pharmacy, Seoul National University).
+::: {.project-summary}
+**Question** — Does digital cognitive training, delivered remotely through
+software, apps or games, improve cognitive and depressive outcomes in patients
+with dementia?
+:::
+
+## Introduction
+
+A systematic review and meta-analysis of randomized controlled trials, with the
+protocol preregistered on PROSPERO (CRD42025631806). It was an independent
+two-person collaboration with Jiyoun Sung (College of Pharmacy, Seoul National
+University).
 
 ## Data
 
-PubMed, Embase and Cochrane, searched under a PRISMA-based strategy for
-English-language randomized controlled trials published through December 2024.
-Of 466 records identified, 147 duplicates were removed, 319 screened and 22
-assessed in full text, leaving 11 studies covering 1,352 participants (636
-intervention, 716 control; mean age approximately 83 in both arms). Patients with
-mild cognitive impairment or subjective cognitive decline were excluded.
+- PubMed, Embase and Cochrane, randomized controlled trials through December 2024,
+  under a PRISMA-based search.
+- 466 records → **11 trials, 1,352 participants** (mean age about 83).
+- Pooled with a fixed-effect inverse-variance model; heterogeneity by *I*².
 
-![The search, from 466 records to the 11 trials that entered the review.](images/fig-dementia-prisma.jpg){fig-alt="PRISMA flow diagram: 466 records identified, 147 duplicates removed, 319 screened, 22 assessed in full text, 11 included"}
+## Results
 
-## Methods
-
-Pooled mean differences under a fixed-effect inverse-variance model, computed
-separately for the two outcomes with enough analyzable data: the Mini-Mental
-State Examination (4 studies) and the Geriatric Depression Scale (3 studies).
-Heterogeneity was assessed with *I*².
-
-## Findings
-
-| Outcome | Studies | Mean difference | 95% CI | *p* | *I*² |
-|---|---|---|---|---|---|
-| MMSE | 4 | 3.94 | 2.38 to 5.49 | < 0.00001 | 34% |
-| GDS | 3 | −1.52 | −2.68 to −0.37 | 0.01 | 39% |
+| Outcome | Mean difference (95% CI) | *I*² |
+|---|---|---|
+| MMSE (4 studies) | 3.94 (2.38 to 5.49) | 34% |
+| GDS (3 studies) | −1.52 (−2.68 to −0.37) | 39% |
 
 : Pooled effects of digital cognitive training {.striped}
 
-![Fixed-effect inverse-variance forest plots for the two outcomes. The diamond is the pooled estimate: to the right of zero for MMSE, where higher is better, and to the left for GDS, where lower is.](images/fig-dementia-forest.jpg){fig-alt="Two forest plots, MMSE across four studies and GDS across three, each with a pooled diamond"}
-
-Digital cognitive training improved cognitive scores and reduced depressive
-scores, with moderate heterogeneity in both. The evidence base is small — eleven
-trials, and only three to four contributing to each pooled estimate — so the
-effects are best read as supportive rather than conclusive.
+- Cognitive scores **improved** and depressive scores **fell**, with moderate
+  heterogeneity.
+- The evidence base is small, so the effects are supportive rather than
+  conclusive.
 
 [← All research](research.qmd){.back-link}

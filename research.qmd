@@ -33,9 +33,9 @@ S-LAB, Jeonbuk National University
 
 [Chest CT-Based Prediction of Pulmonary Function and Evaluation of Model Explainability](project-airway-ct.qmd){.research-title}
 
-Predicts airflow limitation from hundreds of correlated quantitative CT measures
-taken during lung cancer screening. It then asks whether competing explanations
-agree on *why*, not just on *what*.
+Flags undiagnosed airflow limitation from quantitative CT taken during lung
+cancer screening, and asks whether the model holds at a second hospital whose
+scanners measure the airways differently. In progress.
 
 ::: {.research-links}
 [Project page](project-airway-ct.qmd){.research-btn}
